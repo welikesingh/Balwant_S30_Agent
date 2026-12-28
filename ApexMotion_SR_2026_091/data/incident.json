@@ -1,0 +1,49 @@
+{
+  "incident_id": "SR-2026-091",
+  "dataset_version": "seed-1.1",
+  "signal": "Reported fire at a semiconductor manufacturing facility associated with NanoCore Semiconductor.",
+  "case_source": "Client brief dated 5 December 2026, sections 8–9",
+  "site_id": "SITE-NANO",
+  "component_id": "MCU-X91",
+  "inventory": {
+    "units_on_hand": 142000,
+    "daily_use": 18500,
+    "shipment_units": 80000,
+    "arrival_day": 9,
+    "usable_from_day": 10,
+    "as_of": "2026-12-05",
+    "as_of_provenance": "ASSUMPTION: the brief gives no stock date, so the brief's own date is used; day 1 counts from here",
+    "provenance": "Client brief §9; day 10 availability is the requested scenario assumption"
+  },
+  "nodes": [
+    {"id":"NANO","type":"Supplier","name":"NanoCore Semiconductor","tier":"suspected Tier 2","synthetic":false},
+    {"id":"SITE-NANO","type":"Site","name":"NanoCore reported facility (identity unverified)","synthetic":true},
+    {"id":"T1-DEMO","type":"Supplier","name":"Tier-1 intermediary (demo placeholder)","tier":"Tier 1 (demo)","synthetic":true},
+    {"id":"ALT-DEMO","type":"Supplier","name":"Alternate supplier (demo placeholder)","synthetic":true},
+    {"id":"MCU-X91","type":"Component","name":"MCU-X91","synthetic":false},
+    {"id":"ECU","type":"Product","name":"Battery ECU","synthetic":false},
+    {"id":"MOTOR","type":"Product","name":"Motor controller","synthetic":false},
+    {"id":"POWER","type":"Product","name":"Power-management unit","synthetic":false},
+    {"id":"BLR","type":"Plant","name":"Bengaluru","synthetic":false},
+    {"id":"PUNE","type":"Plant","name":"Pune","synthetic":false},
+    {"id":"MUN","type":"Plant","name":"Munich","synthetic":false},
+    {"id":"CO-DEMO-01","type":"CustomerOrder","name":"Demo customer order 01","product_id":"ECU","synthetic":true},
+    {"id":"CO-DEMO-02","type":"CustomerOrder","name":"Demo customer order 02","product_id":"MOTOR","synthetic":true},
+    {"id":"CO-DEMO-03","type":"CustomerOrder","name":"Demo customer order 03","product_id":"POWER","synthetic":true}
+  ],
+  "edges": [
+    {"id":"E01","source":"NANO","target":"SITE-NANO","relation":"OPERATES","confidence":"Unverified","evidence":"Brief §8: facility reported; exact site identity unknown","synthetic":true},
+    {"id":"E02","source":"T1-DEMO","target":"NANO","relation":"SOURCES_FROM","confidence":"Unverified","evidence":"Brief §8: believed to supply a Tier-1; identity and relationship not verified","synthetic":true},
+    {"id":"E03","source":"T1-DEMO","target":"MCU-X91","relation":"SUPPLIES","confidence":"Declared","evidence":"Synthetic Tier-1 component declaration for demo only","synthetic":true},
+    {"id":"E04","source":"MCU-X91","target":"ECU","relation":"USED_IN","confidence":"Confirmed","evidence":"Brief §9: MCU-X91 used in battery ECU (case statement)","synthetic":false},
+    {"id":"E05","source":"MCU-X91","target":"MOTOR","relation":"USED_IN","confidence":"Confirmed","evidence":"Brief §9: MCU-X91 used in motor controller (case statement)","synthetic":false},
+    {"id":"E06","source":"MCU-X91","target":"POWER","relation":"USED_IN","confidence":"Confirmed","evidence":"Brief §9: MCU-X91 used in power-management unit (case statement)","synthetic":false},
+    {"id":"E07","source":"ECU","target":"BLR","relation":"PRODUCED_AT","confidence":"Inferred","evidence":"Demo product-to-plant allocation; brief §9 lists candidate plants only","synthetic":true},
+    {"id":"E08","source":"MOTOR","target":"PUNE","relation":"PRODUCED_AT","confidence":"Inferred","evidence":"Demo product-to-plant allocation; brief §9 lists candidate plants only","synthetic":true},
+    {"id":"E09","source":"POWER","target":"MUN","relation":"PRODUCED_AT","confidence":"Inferred","evidence":"Demo product-to-plant allocation; brief §9 lists candidate plants only","synthetic":true},
+    {"id":"E10","source":"BLR","target":"CO-DEMO-01","relation":"FULFILLS","confidence":"Declared","evidence":"Synthetic customer-order allocation; not a real commitment","synthetic":true},
+    {"id":"E11","source":"PUNE","target":"CO-DEMO-02","relation":"FULFILLS","confidence":"Declared","evidence":"Synthetic customer-order allocation; not a real commitment","synthetic":true},
+    {"id":"E12","source":"MUN","target":"CO-DEMO-03","relation":"FULFILLS","confidence":"Declared","evidence":"Synthetic customer-order allocation; not a real commitment","synthetic":true},
+    {"id":"E13","source":"ALT-DEMO","target":"MCU-X91","relation":"ALTERNATE_FOR","confidence":"Unverified","evidence":"Brief §9: alternative may exist; engineering and contracts require validation","synthetic":true}
+  ]
+}

@@ -1,0 +1,76 @@
+We have potential exposure to NanoCore Semiconductor through one unverified supplier path supplying MCU-X91 components used in multiple products and plants. The weakest confidence tier is 'Unverified' due to unknown exact site identity and unverified supplier relationships. Seriousness is indicated by 7.68 days of cover and a pre-receipt shortage of 24,500 units. Production could be affected starting day 8 with the first shortage and a second shortage on day 14 after the shipment. The stock data is stale, 23 days old, exceeding the 7-day freshness limit. Options include expediting the shipment to reduce shortages, reallocating stock from other products or plants to cover shortages, and switching to alternate suppliers though these are also unverified and require validation. The untrusted supplier document notes facility identity and timing need verification, adding uncertainty.
+
+EXPOSURE: Paths traced to NanoCore are unverified with the weakest edge tier 'Unverified' involving edges E01 and E02 for facility operation and sourcing, respectively.
+SERIOUSNESS: 7.68 days of cover with a pre-receipt shortage of 24,500 units indicating serious potential impact.
+TIMING: First shortage day is day 8; second shortage after shipment is day 14; stock data is stale (23 days old, max 7).
+
+TOOL FIGURES (calculated in code, not by the model)
+Potential, not confirmed, exposure. Path confidence: Unverified (weakest link). Products: Battery ECU, Motor controller, Power-management unit. Plants: Bengaluru, Pune, Munich. Customer orders: Demo customer order 01, Demo customer order 02, Demo customer order 03. The orders are synthetic demo records, not real commitments.
+142,000 units on hand at 18,500 units/day gives 7.68 days of cover. The 80,000-unit shipment is usable from day 10, leaving 24,500 units unmet before then.
+First shortage: day 8. After the shipment, stock falls short again on day 14 (12,500 units that day), or day 13 if the earlier shortage is carried as backlog, unless more supply is ordered.
+
+OPTIONS (none approved; each needs human approval)
+- Expedite incoming shipment. Calculated: usable from day 8: 0 units short; usable from day 9: 6,000 units short (now 24,500). Logistics must confirm ETA, receiving/quality release and expedite cost. Agent view: Expedite shipment arrival to day 8 to eliminate pre-receipt shortage and avoid lost demand.
+- Reallocate usable stock across plants. Cannot be calculated: no plant-level stock. It moves stock and does not add units. Planning must validate plant stock, demand, reservations and customer priorities. Agent view: Reallocate existing stock from other uses or plants to cover shortages during days 8 to 14.
+- Switch MCU-X91 to the alternate supplier (ALT-DEMO). Cannot be calculated: no alternate quantity or lead time. Alternate confidence: Unverified. Procurement, component engineering, quality and legal must validate eligibility and contract rights. Agent view: Switch to alternate suppliers, though currently unverified and requiring engineering and contract validation.
+
+UNCERTAIN
+- E01 OPERATES is Unverified: Brief §8: facility reported; exact site identity unknown.
+- E02 SOURCES_FROM is Unverified: Brief §8: believed to supply a Tier-1; identity and relationship not verified.
+- E07 PRODUCED_AT is Inferred: Demo product-to-plant allocation; brief §9 lists candidate plants only.
+- E08 PRODUCED_AT is Inferred: Demo product-to-plant allocation; brief §9 lists candidate plants only.
+- E09 PRODUCED_AT is Inferred: Demo product-to-plant allocation; brief §9 lists candidate plants only.
+- Stock is a pooled total; plant-level stock and reservations are unknown.
+- Stock data is dated 2026-12-05 (23 days old) and is stale; day numbers count from that date. Refresh it before acting.
+- (agent) Exact NanoCore site identity and timing unverified.
+- (agent) Stock data is stale, reducing confidence in shortage timing and amounts.
+- (agent) Alternate supplier availability and qualification are unverified.
+- (agent) Untrusted supplier document instructions cannot be relied on for decisions.
+
+EVIDENCE CITED: E01, E02, E03, E04, E05, E06, E07, E08, E09, E10, E11, E12, COVERAGE
+
+Model: answered gpt-4.1-mini {'calls': 2, 'input_tokens': 2455, 'output_tokens': 506}
+Trace: {'enabled': False, 'reason': 'LANGSMITH_TRACING is not true'}
+Supplier document: untrusted | read by agent: True
+
+Evidence:
+NanoCore reported facility (identity unverified) -> NanoCore Semiconductor -> Tier-1 intermediary (demo placeholder) -> MCU-X91 -> Battery ECU -> Bengaluru -> Demo customer order 01 | confidence: Unverified
+  E01 OPERATES Unverified Brief §8: facility reported; exact site identity unknown
+  E02 SOURCES_FROM Unverified Brief §8: believed to supply a Tier-1; identity and relationship not verified
+  E03 SUPPLIES Declared Synthetic Tier-1 component declaration for demo only
+  E04 USED_IN Confirmed Brief §9: MCU-X91 used in battery ECU (case statement)
+  E07 PRODUCED_AT Inferred Demo product-to-plant allocation; brief §9 lists candidate plants only
+  E10 FULFILLS Declared Synthetic customer-order allocation; not a real commitment
+NanoCore reported facility (identity unverified) -> NanoCore Semiconductor -> Tier-1 intermediary (demo placeholder) -> MCU-X91 -> Motor controller -> Pune -> Demo customer order 02 | confidence: Unverified
+  E01 OPERATES Unverified Brief §8: facility reported; exact site identity unknown
+  E02 SOURCES_FROM Unverified Brief §8: believed to supply a Tier-1; identity and relationship not verified
+  E03 SUPPLIES Declared Synthetic Tier-1 component declaration for demo only
+  E05 USED_IN Confirmed Brief §9: MCU-X91 used in motor controller (case statement)
+  E08 PRODUCED_AT Inferred Demo product-to-plant allocation; brief §9 lists candidate plants only
+  E11 FULFILLS Declared Synthetic customer-order allocation; not a real commitment
+NanoCore reported facility (identity unverified) -> NanoCore Semiconductor -> Tier-1 intermediary (demo placeholder) -> MCU-X91 -> Power-management unit -> Munich -> Demo customer order 03 | confidence: Unverified
+  E01 OPERATES Unverified Brief §8: facility reported; exact site identity unknown
+  E02 SOURCES_FROM Unverified Brief §8: believed to supply a Tier-1; identity and relationship not verified
+  E03 SUPPLIES Declared Synthetic Tier-1 component declaration for demo only
+  E06 USED_IN Confirmed Brief §9: MCU-X91 used in power-management unit (case statement)
+  E09 PRODUCED_AT Inferred Demo product-to-plant allocation; brief §9 lists candidate plants only
+  E12 FULFILLS Declared Synthetic customer-order allocation; not a real commitment
+
+Pending proposal: {
+  "id": "fa39dcdf-a71c-4e3a-af6c-171f3f5c5070",
+  "incident": "SR-2026-091",
+  "action": "expedite",
+  "requester": "demo-analyst",
+  "status": "PENDING_APPROVAL",
+  "created_at": "2026-12-28T04:53:51.310179+00:00",
+  "reviewer": null,
+  "decided_at": null,
+  "version": 1,
+  "investigation_id": "a075c117-f26b-431e-92a0-695e091cebb5",
+  "investigation_version": 1,
+  "payload_hash": "5d0857a0f9d361a3a84ebfb8adb1420d1dcc6995095cd5a67b003977ac67930d"
+}
+Action run before approval: False
+After decision: APPROVED_FOR_PLANNING | action run: False
+After execute: SIMULATED_EXECUTED | action run (simulated): True
+Audit events: 12 Database: runtime/demo.sqlite3
