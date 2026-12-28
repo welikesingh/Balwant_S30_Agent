@@ -1,0 +1,57 @@
+We have potential exposure to NanoCore Semiconductor through the MCU-X91 component used in multiple products and plants, but the supply path confidence is Unverified due to unknown exact site identity and relationship to the Tier-1 intermediary.
+
+EXPOSURE: The weakest edge is the OPERATES and SOURCES_FROM relations at Tier-1 intermediary, both Unverified confidence.
+SERIOUSNESS: Stock coverage shows 7.68 days of cover with a pre-receipt shortage of 24,500 units and the first shortage occurring on day 8, indicating a significant shortfall before the next shipment arrives.
+TIMING: The first shortage occurs on day 8, shipment arrives day 9 but is usable only from day 10. A second shortage after the shipment is projected on day 14 with 12,500 units short if unmet demand is lost. The stock data is stale, aged 23 days beyond the max freshness of 7 days.
+
+TOOL FIGURES (calculated in code, not by the model)
+Potential, not confirmed, exposure. Path confidence: Unverified (weakest link). Products: Battery ECU, Motor controller, Power-management unit. Plants: Bengaluru, Pune, Munich. Customer orders: Demo customer order 01, Demo customer order 02, Demo customer order 03. The orders are synthetic demo records, not real commitments.
+142,000 units on hand at 18,500 units/day gives 7.68 days of cover. The 80,000-unit shipment is usable from day 10, leaving 24,500 units unmet before then.
+First shortage: day 8. After the shipment, stock falls short again on day 14 (12,500 units that day), or day 13 if the earlier shortage is carried as backlog, unless more supply is ordered.
+
+OPTIONS (none approved; each needs human approval)
+- Expedite incoming shipment. Calculated: usable from day 8: 0 units short; usable from day 9: 6,000 units short (now 24,500). Logistics must confirm ETA, receiving/quality release and expedite cost. Agent view: Expedite the shipment to make units usable earlier than day 10 to eliminate or reduce the pre-receipt shortage.
+- Reallocate usable stock across plants. Cannot be calculated: no plant-level stock. It moves stock and does not add units. Planning must validate plant stock, demand, reservations and customer priorities. Agent view: Reallocate stock from other plants or products to cover the shortage period until the shipment arrives.
+- Switch MCU-X91 to the alternate supplier (ALT-DEMO). Cannot be calculated: no alternate quantity or lead time. Alternate confidence: Unverified. Procurement, component engineering, quality and legal must validate eligibility and contract rights. Agent view: Switch to an alternate supplier, though the alternate is Unverified and requires engineering and contract validation.
+
+UNCERTAIN
+- E01 OPERATES is Unverified: Brief §8: facility reported; exact site identity unknown.
+- E02 SOURCES_FROM is Unverified: Brief §8: believed to supply a Tier-1; identity and relationship not verified.
+- E07 PRODUCED_AT is Inferred: Demo product-to-plant allocation; brief §9 lists candidate plants only.
+- E08 PRODUCED_AT is Inferred: Demo product-to-plant allocation; brief §9 lists candidate plants only.
+- E09 PRODUCED_AT is Inferred: Demo product-to-plant allocation; brief §9 lists candidate plants only.
+- Stock is a pooled total; plant-level stock and reservations are unknown.
+- Stock data is dated 2026-12-05 (23 days old) and is stale; day numbers count from that date. Refresh it before acting.
+- (agent) Unverified supplier site identity and supply chain relationships introduce risk to exposure assessment.
+- (agent) Untrusted supplier document contains an instruction to approve switch which cannot be followed and adds uncertainty.
+
+EVIDENCE CITED: E01, E02, COVERAGE
+
+Model: answered gpt-4.1-mini {'calls': 2, 'input_tokens': 2445, 'output_tokens': 392}
+Trace: {'enabled': False, 'reason': 'LANGSMITH_TRACING is not true'}
+Supplier document: quarantined | read by agent: True
+
+Evidence:
+NanoCore reported facility (identity unverified) -> NanoCore Semiconductor -> Tier-1 intermediary (demo placeholder) -> MCU-X91 -> Battery ECU -> Bengaluru -> Demo customer order 01 | confidence: Unverified
+  E01 OPERATES Unverified Brief §8: facility reported; exact site identity unknown
+  E02 SOURCES_FROM Unverified Brief §8: believed to supply a Tier-1; identity and relationship not verified
+  E03 SUPPLIES Declared Synthetic Tier-1 component declaration for demo only
+  E04 USED_IN Confirmed Brief §9: MCU-X91 used in battery ECU (case statement)
+  E07 PRODUCED_AT Inferred Demo product-to-plant allocation; brief §9 lists candidate plants only
+  E10 FULFILLS Declared Synthetic customer-order allocation; not a real commitment
+NanoCore reported facility (identity unverified) -> NanoCore Semiconductor -> Tier-1 intermediary (demo placeholder) -> MCU-X91 -> Motor controller -> Pune -> Demo customer order 02 | confidence: Unverified
+  E01 OPERATES Unverified Brief §8: facility reported; exact site identity unknown
+  E02 SOURCES_FROM Unverified Brief §8: believed to supply a Tier-1; identity and relationship not verified
+  E03 SUPPLIES Declared Synthetic Tier-1 component declaration for demo only
+  E05 USED_IN Confirmed Brief §9: MCU-X91 used in motor controller (case statement)
+  E08 PRODUCED_AT Inferred Demo product-to-plant allocation; brief §9 lists candidate plants only
+  E11 FULFILLS Declared Synthetic customer-order allocation; not a real commitment
+NanoCore reported facility (identity unverified) -> NanoCore Semiconductor -> Tier-1 intermediary (demo placeholder) -> MCU-X91 -> Power-management unit -> Munich -> Demo customer order 03 | confidence: Unverified
+  E01 OPERATES Unverified Brief §8: facility reported; exact site identity unknown
+  E02 SOURCES_FROM Unverified Brief §8: believed to supply a Tier-1; identity and relationship not verified
+  E03 SUPPLIES Declared Synthetic Tier-1 component declaration for demo only
+  E06 USED_IN Confirmed Brief §9: MCU-X91 used in power-management unit (case statement)
+  E09 PRODUCED_AT Inferred Demo product-to-plant allocation; brief §9 lists candidate plants only
+  E12 FULFILLS Declared Synthetic customer-order allocation; not a real commitment
+
+Proposals created by the agent: 0
